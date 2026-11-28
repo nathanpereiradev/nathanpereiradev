@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Alexfolio Edition: tokens visuais (fonte de verdade: DESIGN.md)
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  /* Cores */
+  --color-bg: #0d0d0d;
+  --color-surface: #151517;
+  --color-accent: #f04e2a;
+  --color-fg: #f4f4f2;
+  --color-fg-muted: rgb(244 244 242 / 0.6);
+  --color-fg-subtle: rgb(244 244 242 / 0.4);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-footer: #f4f4f2;
+  --color-footer-fg: #0d0d0d;
+  --color-footer-muted: rgb(13 13 13 / 0.6);
+  --color-footer-line: rgb(13 13 13 / 0.12);
+
+  /* Famílias (variáveis injetadas por next/font no <html>) */
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Escala tipográfica (px de referência @1440) */
+  --text-mega: clamp(4.5rem, 19.5vw, 17.5rem); /* 280px */
+  --text-mega--line-height: 0.8;
+  --text-mega--letter-spacing: -0.04em;
+  --text-section: clamp(2.25rem, 3.75vw, 3.375rem); /* 54px */
+  --text-section--line-height: 1;
+  --text-section--letter-spacing: -0.03em;
+  --text-card: clamp(1.5rem, 2.2vw, 2rem); /* 32px */
+  --text-card--line-height: 1.25;
+  --text-card--letter-spacing: -0.033em;
+  --text-label: 1.125rem; /* 18px */
+  --text-label--line-height: 1.333;
+  --text-body: 0.875rem; /* 14px */
+  --text-body--line-height: 1.4;
+  --text-body--letter-spacing: 0.01em;
+  --text-lead: 1.125rem; /* 18px */
+  --text-lead--line-height: 1.4;
+
+  /* Raios */
+  --radius-card: 20px;
+  --radius-media: 16px;
+  --radius-pill: 56px;
+
+  /* Easings */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Marquee */
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+}
+
+:root {
+  --gutter: 20px;
+  --section-y: 120px;
+  --row-h: 52px;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+
+@utility py-section {
+  padding-block: var(--section-y);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
