@@ -183,7 +183,7 @@ interface EngineState {
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join('');
+const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
 const SMOOTH_TAU = 0.25;
 const GLIDE_TAU = 0.8;

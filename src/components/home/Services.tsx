@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { services, ui } from "@/data";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { PillLink } from "@/components/ui/PillLink";
@@ -9,8 +10,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 
-/** Número ativo fica no lugar; os demais saem para cima (anteriores) ou para baixo (seguintes). */
-function numberOffset(index: number, active: number, reduce: boolean | null): number {
+/** O numeral ativo fica no lugar; os anteriores saem para cima e os seguintes para baixo. */
+function numeralOffset(index: number, active: number, reduce: boolean | null): number {
   if (reduce || index === active) return 0;
   return index < active ? -40 : 40;
 }
@@ -42,18 +43,15 @@ export function Services() {
       <SectionLabel as="h2">{ui.services.label[locale]}</SectionLabel>
 
       <div className="mt-16 grid gap-16 md:grid-cols-12 md:gap-5">
-        <div aria-hidden className="hidden md:col-span-4 md:block">
-          <div className="sticky top-[calc(var(--nav-h)+40px)] font-mono text-mega text-outline">
+        <div aria-hidden="true" className="hidden md:col-span-4 md:block">
+          <div className="sticky top-[calc(var(--nav-h)+40px)] font-numeral text-numeral type-stroke-strong">
             <span className="invisible">00</span>
             {services.map((service, index) => (
               <motion.span
                 key={service.id}
                 className="absolute inset-0"
                 initial={false}
-                animate={{
-                  opacity: index === active ? 1 : 0,
-                  y: numberOffset(index, active, reduce),
-                }}
+                animate={{ opacity: index === active ? 1 : 0, y: numeralOffset(index, active, reduce) }}
                 transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
               >
                 {service.number}
@@ -62,7 +60,7 @@ export function Services() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-60 md:col-span-8">
+        <div className="flex flex-col gap-[clamp(180px,15vw,220px)] md:col-span-8">
           {services.map((service, index) => (
             <article
               key={service.id}
@@ -74,12 +72,8 @@ export function Services() {
             >
               <Reveal>
                 <p className="font-mono text-label text-fg-subtle md:hidden">{service.number}</p>
-                <h3 className="mt-2 font-display text-section font-semibold md:mt-0">
-                  {service.title[locale]}
-                </h3>
-                <p className="mt-6 max-w-[56ch] text-lead text-fg-muted">
-                  {service.description[locale]}
-                </p>
+                <h3 className="mt-2 font-display text-section font-semibold md:mt-0">{service.title[locale]}</h3>
+                <p className="mt-6 max-w-[56ch] text-lead text-fg-muted">{service.description[locale]}</p>
               </Reveal>
 
               <ul className="mt-12">
@@ -89,14 +83,20 @@ export function Services() {
                     className="group relative flex min-h-(--row-h) items-center justify-between gap-6 border-t border-line px-6 py-4 last:border-b"
                   >
                     <span
-                      aria-hidden
+                      aria-hidden="true"
                       className="absolute inset-x-0 -top-px h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out-expo group-hover:scale-x-100"
                     />
                     <span className="font-display text-label font-semibold transition-transform duration-300 ease-out-expo group-hover:translate-x-2">
                       {item}
                     </span>
-                    <span className="font-mono text-label text-fg-subtle">
+                    <span className="flex shrink-0 items-center gap-4 font-mono text-label text-fg-subtle">
                       {String(itemIndex + 1).padStart(2, "0")}
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        size={18}
+                        strokeWidth={1.5}
+                        className="-translate-x-1 translate-y-1 text-accent opacity-0 transition duration-300 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
+                      />
                     </span>
                   </li>
                 ))}

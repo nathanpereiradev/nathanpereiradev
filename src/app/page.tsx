@@ -1,19 +1,25 @@
-import { ui } from "@/data";
-import { Hero } from "@/components/sections/Hero";
-import { Projects } from "@/components/sections/Projects";
-import { Services } from "@/components/sections/Services";
-import { publicAsset } from "@/lib/assets";
+import { projects, ui } from "@/data";
+import { CompaniesLoop } from "@/components/home/CompaniesLoop";
+import { FeaturedProjects } from "@/components/home/FeaturedProjects";
+import { Hero } from "@/components/home/Hero";
+import { Intro } from "@/components/home/Intro";
+import { Services } from "@/components/home/Services";
+import { Testimonials } from "@/components/home/Testimonials";
+import { publicAsset, resolveProjectMedia } from "@/lib/assets";
 
-// Resolvido no build: sem foto real em public/, o Hero usa o avatar ilustrado.
+// Resolvidos no build: sem arquivo em public/, cai no avatar ilustrado / fallback tipográfico.
 const portraitPhoto = publicAsset(ui.portrait.photo);
+const projectMedia = resolveProjectMedia(projects);
 
-// Fase A: Home da Fase 1 mantida funcionando; substituída na Fase B.
 export default function Home() {
   return (
     <main>
       <Hero photoSrc={portraitPhoto} />
+      <Intro />
       <Services />
-      <Projects />
+      <FeaturedProjects media={projectMedia} />
+      <Testimonials />
+      <CompaniesLoop />
     </main>
   );
 }

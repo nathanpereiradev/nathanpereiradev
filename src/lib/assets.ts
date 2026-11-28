@@ -11,3 +11,10 @@ export function publicAsset(src: string): string | null {
   const relative = src.replace(/^\/+/, "");
   return existsSync(path.join(process.cwd(), "public", relative)) ? src : null;
 }
+
+/** Mapa `project.id → src` com só os screenshots que existem em `public/` (resolvido no build). */
+export function resolveProjectMedia(
+  list: readonly { readonly id: string; readonly media: { readonly src: string } }[],
+): Readonly<Record<string, string | null>> {
+  return Object.fromEntries(list.map((project) => [project.id, publicAsset(project.media.src)]));
+}
