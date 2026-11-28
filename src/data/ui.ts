@@ -74,6 +74,19 @@ export const ui = {
   timeline: {
     label: { pt: "Trajetória", en: "Experience" },
     current: { pt: "Atual", en: "Present" },
+    techStackLabel: { pt: "Stack Técnica", en: "Tech Stack" },
+  },
+  about: {
+    support: {
+      pt: "Comecei em 2021 entre Android nativo, React Native e back-end. Na consultoria, passei por times de Capgemini e act digital atendendo Banco do Brasil, Bradesco e Sodexo, com testes unitários, code review e entregas em Scrum. Hoje sigo na Veica Tecnologia e atendo projetos próprios de sites, sistemas e apps.",
+      en: "I started in 2021 across native Android, React Native and back-end. In consulting, I worked in Capgemini and act digital teams serving Banco do Brasil, Bradesco and Sodexo, with unit tests, code review and Scrum delivery. Today I'm at Veica Tecnologia and take on my own website, system and app projects.",
+    },
+  },
+  workIndex: {
+    experienceLabel: { pt: "Experiências", en: "Experience" },
+  },
+  contactInfo: {
+    socialsLabel: { pt: "Redes", en: "Elsewhere" },
   },
   testimonials: {
     label: { pt: "Recomendações", en: "Testimonials" },

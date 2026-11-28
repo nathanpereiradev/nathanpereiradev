@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface PillLinkProps {
   readonly href: string;
@@ -36,7 +37,12 @@ export function PillLink({
       href={href}
       onClick={onClick}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group/pill inline-flex items-center justify-center gap-3 rounded-pill font-display font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={cn(
+        "group/pill inline-flex items-center justify-center gap-3 rounded-pill font-display font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+        VARIANTS[variant],
+        SIZES[size],
+        className,
+      )}
     >
       {children}
       <ArrowUpRight

@@ -23,11 +23,9 @@ export const contact = {
   },
 } as const satisfies Contact;
 
-/** Link do WhatsApp com a mensagem pré-preenchida no idioma informado. */
-export function whatsappHref(locale: Locale): string {
-  return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
-    contact.whatsappMessage[locale],
-  )}`;
+/** Link do WhatsApp com `text` pré-preenchido (padrão: mensagem do idioma informado). */
+export function whatsappHref(locale: Locale, text: string = contact.whatsappMessage[locale]): string {
+  return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
 export const socials = [

@@ -72,7 +72,10 @@ export const projects = [
       pt: "Projeto próprio publicado em subdomínio. Em breve.",
       en: "Personal project published on a subdomain. Coming soon.",
     },
-    tags: { pt: ["Em breve"], en: ["Coming soon"] },
+    tags: {
+      pt: ["Next.js", "SaaS", "Agendamento"],
+      en: ["Next.js", "SaaS", "Scheduling"],
+    },
     url: "https://lab.nathanpereiradev.com.br",
     // TODO: confirmar se este é o screenshot certo para o subdomínio `lab`.
     media: {
@@ -95,7 +98,10 @@ export const projects = [
       pt: "Projeto próprio publicado em subdomínio. Em breve.",
       en: "Personal project published on a subdomain. Coming soon.",
     },
-    tags: { pt: ["Em breve"], en: ["Coming soon"] },
+    tags: {
+      pt: ["Next.js", "IA", "Automações"],
+      en: ["Next.js", "AI", "Automations"],
+    },
     url: "https://apps.nathanpereiradev.com.br",
     // TODO: confirmar se este é o screenshot certo para o subdomínio `apps`.
     media: {

@@ -194,6 +194,17 @@ export interface UiCopy {
   readonly timeline: {
     readonly label: Localized<string>;
     readonly current: Localized<string>;
+    readonly techStackLabel: Localized<string>;
+  };
+  readonly about: {
+    /** Texto de apoio ao lado do restante da bio (fatos de `experiences`). */
+    readonly support: Localized<string>;
+  };
+  readonly workIndex: {
+    readonly experienceLabel: Localized<string>;
+  };
+  readonly contactInfo: {
+    readonly socialsLabel: Localized<string>;
   };
   readonly testimonials: {
     readonly label: Localized<string>;

@@ -71,9 +71,9 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
       <nav
         aria-label={ui.nav.ariaLabel[locale]}
-        className="grid h-(--nav-h) grid-cols-[1fr_auto] items-center gap-6 px-gutter md:grid-cols-[1fr_auto_1fr]"
+        className="grid h-(--nav-h) grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-gutter md:grid-cols-[1fr_auto_1fr] md:gap-6"
       >
-        <TransitionLink href={routeHref("home")} className="justify-self-start font-mono text-body text-fg">
+        <TransitionLink href={routeHref("home")} className="min-w-0 justify-self-start truncate font-mono text-body text-fg">
           {BRAND}
         </TransitionLink>
 
@@ -94,9 +94,9 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center justify-self-end gap-4">
+        <div className="flex shrink-0 items-center justify-self-end gap-3 md:gap-4">
           <LocaleToggle />
-          <PillLink href={whatsappHref(locale)} external size="sm" className="hidden sm:inline-flex">
+          <PillLink href={whatsappHref(locale)} external size="sm" className="hidden md:inline-flex">
             {ui.nav.cta[locale]}
           </PillLink>
           <button
