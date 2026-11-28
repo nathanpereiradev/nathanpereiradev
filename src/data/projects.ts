@@ -24,6 +24,14 @@ export const projects = [
     },
     context: { pt: "via Capgemini", en: "via Capgemini" },
     url: null,
+    media: {
+      device: "iphone",
+      src: "/projects/case-banking.jpg",
+      alt: {
+        pt: "Tela ilustrativa de app bancário com saldo, cartão e atividades recentes",
+        en: "Illustrative banking app screen with balance, card and recent activity",
+      },
+    },
   },
   {
     id: "app-beneficios",
@@ -44,6 +52,14 @@ export const projects = [
     },
     context: { pt: "via act digital", en: "via act digital" },
     url: null,
+    media: {
+      device: "iphone",
+      src: "/projects/case-benefits.jpg",
+      alt: {
+        pt: "Tela ilustrativa de app de benefícios com saldos de refeição, alimentação, mobilidade e bem-estar",
+        en: "Illustrative benefits app screen with meal, food, mobility and wellness balances",
+      },
+    },
   },
   {
     // TODO: definir slug, título e escopo definitivos do subdomínio.
@@ -58,6 +74,15 @@ export const projects = [
     },
     tags: { pt: ["Em breve"], en: ["Coming soon"] },
     url: "https://lab.nathanpereiradev.com.br",
+    // TODO: confirmar se este é o screenshot certo para o subdomínio `lab`.
+    media: {
+      device: "display",
+      src: "/projects/subdomain-agenda.jpg",
+      alt: {
+        pt: "Painel com agenda semanal de projetos e detalhes do cliente",
+        en: "Dashboard with a weekly project schedule and client details",
+      },
+    },
   },
   {
     // TODO: definir slug, título e escopo definitivos do subdomínio.
@@ -72,5 +97,14 @@ export const projects = [
     },
     tags: { pt: ["Em breve"], en: ["Coming soon"] },
     url: "https://apps.nathanpereiradev.com.br",
+    // TODO: confirmar se este é o screenshot certo para o subdomínio `apps`.
+    media: {
+      device: "display",
+      src: "/projects/subdomain-finance-ai.jpg",
+      alt: {
+        pt: "Painel financeiro com receita, fluxo de caixa, gatilhos de automação com IA e logs em tempo real",
+        en: "Finance dashboard with revenue, cash flow, AI automation triggers and real-time logs",
+      },
+    },
   },
 ] as const satisfies readonly Project[];

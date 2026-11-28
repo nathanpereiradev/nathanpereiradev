@@ -12,7 +12,9 @@
   --color-fg-muted: rgb(244 244 242 / 0.6);
   --color-fg-subtle: rgb(244 244 242 / 0.4);
   --color-line: rgb(255 255 255 / 0.1);
-  --color-footer: #f4f4f2;
+  /* Contorno dos numerais vazados (serviços 01–04, Facts). */
+  --color-outline: rgb(255 255 255 / 0.45);
+  --color-footer: #dcdcd9;
   --color-footer-fg: #0d0d0d;
   --color-footer-muted: rgb(13 13 13 / 0.6);
   --color-footer-line: rgb(13 13 13 / 0.12);
@@ -21,11 +23,19 @@
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* Condensada: SOMENTE numerais mega (serviços, Facts). */
+  --font-numeral: var(--font-archivo-narrow), ui-sans-serif, system-ui, sans-serif;
 
   /* Escala tipográfica (px de referência @1440) */
   --text-mega: clamp(4.5rem, 19.5vw, 17.5rem); /* 280px */
   --text-mega--line-height: 0.8;
   --text-mega--letter-spacing: -0.04em;
+  --text-display: clamp(3.5rem, 8.4vw, 7.5rem); /* 120px: H1 das páginas internas */
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.04em;
+  --text-numeral: clamp(7.5rem, 17.5vw, 15.75rem); /* 252px: numerais vazados */
+  --text-numeral--line-height: 0.85;
+  --text-numeral--letter-spacing: -0.02em;
   --text-section: clamp(2.25rem, 3.75vw, 3.375rem); /* 54px */
   --text-section--line-height: 1;
   --text-section--letter-spacing: -0.03em;
@@ -66,11 +76,17 @@
   --gutter: 20px;
   --section-y: 120px;
   --row-h: 52px;
+  --nav-h: 72px;
+  /* Cores do avatar inline (AvatarArt); o Portrait sobrescreve por tema. */
+  --portrait-ink: var(--color-fg);
+  --portrait-paper: var(--color-bg);
   color-scheme: dark;
 }
 
 @layer base {
   html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
     background-color: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
@@ -84,7 +100,20 @@
 
 @utility text-outline {
   color: transparent;
-  -webkit-text-stroke: 1px currentColor;
+  /* currentColor seria transparente aqui: o traço usa fg-subtle (DESIGN.md). */
+  -webkit-text-stroke: 1px var(--color-fg-subtle);
+}
+
+/* Numeral vazado nítido: contorno 1px em `outline` (rgba 255/.45). */
+@utility type-stroke-strong {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-outline);
+}
+
+/* Contorno na cor de `--stroke-color` (marquee sobre o retrato, em fundo claro ou escuro). */
+@utility type-stroke-var {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--stroke-color, var(--color-fg));
 }
 
 @utility px-gutter {

@@ -1,11 +1,19 @@
-import { profile } from "@/data";
+import { ui } from "@/data";
+import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
+import { Services } from "@/components/sections/Services";
+import { publicAsset } from "@/lib/assets";
 
-// Fase 0: placeholder mínimo. As seções da Home entram a partir da Fase 1.
+// Resolvido no build: sem foto real em public/, o Hero usa o avatar ilustrado.
+const portraitPhoto = publicAsset(ui.portrait.photo);
+
+// Fase A: Home da Fase 1 mantida funcionando; substituída na Fase B.
 export default function Home() {
   return (
-    <main className="px-gutter py-section">
-      <h1 className="font-display text-section font-semibold">{profile.name}</h1>
-      <p className="mt-4 text-lead text-fg-muted">{profile.title.pt}</p>
+    <main>
+      <Hero photoSrc={portraitPhoto} />
+      <Services />
+      <Projects />
     </main>
   );
 }
