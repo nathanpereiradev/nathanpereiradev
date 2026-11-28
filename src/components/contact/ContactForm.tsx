@@ -33,8 +33,15 @@ export function ContactForm() {
     const value = (field: FieldName) => String(data.get(field) ?? "").trim();
     const template = copy.whatsappTemplate[locale];
     const text = `${template.name}: ${value("name")}\n${template.email}: ${value("email")}\n\n${value("message")}`;
-    window.open(whatsappHref(locale, text), "_blank", "noopener,noreferrer");
-    setSent(true);
+    const href = whatsappHref(locale, text);
+    // Sem "noopener" nas features para poder detectar popup bloqueado; o opener é cortado à mão.
+    const tab = window.open(href, "_blank");
+    if (tab) {
+      tab.opener = null;
+      setSent(true);
+    } else {
+      window.location.href = href;
+    }
   };
 
   return (

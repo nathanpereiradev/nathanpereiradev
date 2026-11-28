@@ -5,8 +5,16 @@ import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { TransitionLink } from "@/components/transition/TransitionLink";
 import { cn } from "@/lib/utils";
 
+interface ProjectLinkProps {
+  readonly project: Project;
+  readonly className: string;
+  readonly children: ReactNode;
+  /** `false` no próprio `/projetos`: sem link de volta para a mesma página (nem cursor "Ver"). */
+  readonly linkToIndex?: boolean;
+}
+
 /** Projeto publicado abre o site; os demais levam ao índice `/projetos`. */
-export function ProjectLink({ project, className, children }: { project: Project; className: string; children: ReactNode }) {
+export function ProjectLink({ project, className, children, linkToIndex = true }: ProjectLinkProps) {
   if (project.status === "live" && project.url) {
     return (
       <a href={project.url} target="_blank" rel="noopener noreferrer" className={className} {...VIEW_CURSOR_ATTR}>
@@ -14,6 +22,7 @@ export function ProjectLink({ project, className, children }: { project: Project
       </a>
     );
   }
+  if (!linkToIndex) return <div className={className}>{children}</div>;
   return (
     <TransitionLink href={routeHref("projetos")} className={className} {...VIEW_CURSOR_ATTR}>
       {children}

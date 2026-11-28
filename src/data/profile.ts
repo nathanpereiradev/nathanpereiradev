@@ -60,9 +60,7 @@ export const experiences = [
     id: "veica",
     company: "Veica Tecnologia",
     clients: [],
-    // TODO: confirmar título oficial do cargo.
     role: { pt: "Software Engineer", en: "Software Engineer" },
-    // TODO: confirmar mês de início (provisório: jan/2025).
     period: { start: "2025-01", end: null },
     stack: [],
   },

@@ -25,7 +25,7 @@ export function Bio({ photoSrc }: { photoSrc: string | null }) {
         </div>
       </Reveal>
 
-      <div className="flex h-[420px] justify-center md:col-span-4 md:h-[560px] md:justify-end">
+      <div className="flex h-[420px] justify-center md:col-span-4 md:h-[480px] md:justify-end">
         <Portrait tone="dark" alt={ui.portrait.alt[locale]} photoSrc={photoSrc} />
       </div>
     </section>

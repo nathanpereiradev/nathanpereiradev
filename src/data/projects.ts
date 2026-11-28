@@ -26,7 +26,7 @@ export const projects = [
     url: null,
     media: {
       device: "iphone",
-      src: "/projects/case-banking.jpg",
+      src: "/projects/case-banking.webp",
       alt: {
         pt: "Tela ilustrativa de app bancário com saldo, cartão e atividades recentes",
         en: "Illustrative banking app screen with balance, card and recent activity",
@@ -54,7 +54,7 @@ export const projects = [
     url: null,
     media: {
       device: "iphone",
-      src: "/projects/case-benefits.jpg",
+      src: "/projects/case-benefits.webp",
       alt: {
         pt: "Tela ilustrativa de app de benefícios com saldos de refeição, alimentação, mobilidade e bem-estar",
         en: "Illustrative benefits app screen with meal, food, mobility and wellness balances",
@@ -69,21 +69,20 @@ export const projects = [
     year: null,
     title: { pt: "Lab", en: "Lab" },
     summary: {
-      pt: "Projeto próprio publicado em subdomínio. Em breve.",
-      en: "Personal project published on a subdomain. Coming soon.",
+      pt: "Sistema de agendamento e gestão para negócios de serviço: agenda semanal, cadastro de clientes, confirmação de horários e visão financeira em um só painel.",
+      en: "Scheduling and management system for service businesses: weekly calendar, client records, booking confirmations and a financial overview in a single dashboard.",
     },
     tags: {
       pt: ["Next.js", "SaaS", "Agendamento"],
       en: ["Next.js", "SaaS", "Scheduling"],
     },
     url: "https://lab.nathanpereiradev.com.br",
-    // TODO: confirmar se este é o screenshot certo para o subdomínio `lab`.
     media: {
       device: "display",
-      src: "/projects/subdomain-agenda.jpg",
+      src: "/projects/subdomain-agenda.webp",
       alt: {
-        pt: "Painel com agenda semanal de projetos e detalhes do cliente",
-        en: "Dashboard with a weekly project schedule and client details",
+        pt: "Agenda semanal de atendimentos com detalhes do cliente e status do horário",
+        en: "Weekly appointment calendar with client details and booking status",
       },
     },
   },
@@ -95,18 +94,17 @@ export const projects = [
     year: null,
     title: { pt: "Apps", en: "Apps" },
     summary: {
-      pt: "Projeto próprio publicado em subdomínio. Em breve.",
-      en: "Personal project published on a subdomain. Coming soon.",
+      pt: "Painel financeiro com automações de IA: categoriza transações, acompanha receita e fluxo de caixa e dispara fluxos a partir de eventos de pagamento.",
+      en: "Finance dashboard with AI automations: categorizes transactions, tracks revenue and cash flow, and triggers workflows from payment events.",
     },
     tags: {
       pt: ["Next.js", "IA", "Automações"],
       en: ["Next.js", "AI", "Automations"],
     },
     url: "https://apps.nathanpereiradev.com.br",
-    // TODO: confirmar se este é o screenshot certo para o subdomínio `apps`.
     media: {
       device: "display",
-      src: "/projects/subdomain-finance-ai.jpg",
+      src: "/projects/subdomain-finance-ai.webp",
       alt: {
         pt: "Painel financeiro com receita, fluxo de caixa, gatilhos de automação com IA e logs em tempo real",
         en: "Finance dashboard with revenue, cash flow, AI automation triggers and real-time logs",

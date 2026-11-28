@@ -8,6 +8,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { LocaleProvider } from "@/components/providers/LocaleProvider";
 import { TransitionProvider } from "@/components/transition/TransitionProvider";
 import { publicAsset } from "@/lib/assets";
+import { rootMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -40,12 +41,7 @@ const archivoNarrow = Archivo_Narrow({
 // Resolvido no build: sem foto real em public/, o retrato usa o avatar ilustrado.
 const portraitPhoto = publicAsset(ui.portrait.photo);
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://nathanpereiradev.com.br"),
-  title: "Nathan Pereira | Mobile & FullStack Developer",
-  description:
-    "Desenvolvedor Mobile & FullStack com 5+ anos em projetos bancários e corporativos. Sites, sistemas web e aplicativos Android e iOS.",
-};
+export const metadata: Metadata = rootMetadata;
 
 export default function RootLayout({
   children,

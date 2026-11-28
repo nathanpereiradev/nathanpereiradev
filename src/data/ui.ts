@@ -1,6 +1,20 @@
 import type { UiCopy } from "./types";
 
 export const ui = {
+  seo: {
+    title: {
+      pt: "Nathan Pereira | Mobile & FullStack Developer",
+      en: "Nathan Pereira | Mobile & FullStack Developer",
+    },
+    description: {
+      pt: "Desenvolvedor Mobile & FullStack com 5+ anos em projetos bancários e corporativos. Sites, sistemas web e aplicativos Android e iOS.",
+      en: "Mobile & FullStack developer with 5+ years in banking and enterprise projects. Websites, web systems and Android and iOS apps.",
+    },
+    ogTagline: {
+      pt: "Sites, sistemas web e apps Android e iOS.",
+      en: "Websites, web systems and Android and iOS apps.",
+    },
+  },
   locales: [
     { id: "pt", short: "PT", htmlLang: "pt-BR" },
     { id: "en", short: "EN", htmlLang: "en" },

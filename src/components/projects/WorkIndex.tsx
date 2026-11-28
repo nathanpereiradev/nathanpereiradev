@@ -12,7 +12,6 @@ import {
 } from "@/components/projects/ProjectLink";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 
 /** Índice `01..04` fixo pela ordem em `projects`, independente do filtro. */
 function indexOf(project: Project): string {
@@ -26,6 +25,7 @@ function WorkItem({ project, locale, mediaSrc }: { project: Project; locale: Loc
   return (
     <ProjectLink
       project={project}
+      linkToIndex={false}
       className="group grid gap-8 py-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:grid-cols-12 lg:gap-5 lg:py-16"
     >
       <ProjectMediaFrame project={project} locale={locale} src={mediaSrc} className="bg-surface" />
@@ -55,8 +55,9 @@ export function WorkIndex({ media }: { media: Readonly<Record<string, string | n
 
   return (
     <section className="px-gutter pb-section">
-      <Reveal className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-        <SectionLabel as="h2">{ui.projects.label[locale]}</SectionLabel>
+      {/* O PageHeader já mostra `// Projetos`: o h2 fica só para leitores de tela. */}
+      <h2 className="sr-only">{ui.projects.label[locale]}</h2>
+      <Reveal className="flex md:justify-end">
         <ProjectFilterTabs locale={locale} value={filter} onValueChange={setFilter} />
       </Reveal>
 

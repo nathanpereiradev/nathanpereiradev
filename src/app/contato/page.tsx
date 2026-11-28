@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { profile, ui } from "@/data";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `${ui.pages.contato.title.pt} | ${profile.name}`,
-  description: ui.pages.contato.lead.pt,
-};
+export const metadata: Metadata = pageMetadata("contato");
 
 export default function Page() {
   return (

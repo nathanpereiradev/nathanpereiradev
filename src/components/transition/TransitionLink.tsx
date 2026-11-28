@@ -23,7 +23,7 @@ export function TransitionLink({ href, onClick, target, ...props }: TransitionLi
     if (event.defaultPrevented) return;
     const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
     const internal = href.startsWith("/") && !href.startsWith("//");
-    const samePage = href.split("#")[0] === pathname;
+    const samePage = href.split(/[?#]/)[0] === pathname;
     if (modified || target === "_blank" || !internal || samePage) return;
     event.preventDefault();
     navigate(href);

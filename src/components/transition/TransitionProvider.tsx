@@ -48,7 +48,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       isTransitioning: covering,
       navigate: (href) => {
         if (covering) return;
-        if (reduceMotion) {
+        // Mesmo pathname (só muda ?query/#hash): a cortina nunca revelaria, então navega direto.
+        if (reduceMotion || href.split(/[?#]/)[0] === pathname) {
           router.push(href);
           return;
         }

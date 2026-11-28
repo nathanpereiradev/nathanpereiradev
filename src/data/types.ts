@@ -115,7 +115,7 @@ export type ProjectDevice = "iphone" | "display";
 
 export interface ProjectMedia {
   readonly device: ProjectDevice;
-  /** Caminho a partir de `public/` (ex.: `/projects/case-banking.jpg`). */
+  /** Caminho a partir de `public/` (ex.: `/projects/case-banking.webp`). */
   readonly src: string;
   readonly alt: Localized<string>;
 }
@@ -154,6 +154,12 @@ export type ProjectBadge = ProjectStatus | "nda";
 
 /** Textos de interface (navegação, botões, filtros). */
 export interface UiCopy {
+  /** Metadata da Home, Open Graph e imagem de compartilhamento. */
+  readonly seo: {
+    readonly title: Localized<string>;
+    readonly description: Localized<string>;
+    readonly ogTagline: Localized<string>;
+  };
   readonly locales: readonly LocaleOption[];
   readonly routes: readonly Route[];
   readonly nav: {
