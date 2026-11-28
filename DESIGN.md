@@ -17,7 +17,8 @@ Referência estrutural: `td-alexfolio.framer.website`. Dela vêm a tipografia gi
 | `fg-muted` | `fg` @ 60% | texto de apoio, descrições |
 | `fg-subtle` | `fg` @ 40% | números mono inativos, metadados |
 | `line` | `rgba(255,255,255,0.10)` | todas as bordas e divisórias (1px) |
-| `footer` | `#F4F4F2` | fundo do footer |
+| `outline` | `rgba(255,255,255,0.45)` | contorno 1px dos numerais vazados (`type-stroke-strong`) |
+| `footer` | `#DCDCD9` | fundo do footer "Reach Out" |
 | `footer-fg` | `#0D0D0D` | texto do footer |
 | `footer-line` | `rgba(13,13,13,0.12)` | bordas no footer |
 
@@ -31,6 +32,10 @@ Referência estrutural: `td-alexfolio.framer.website`. Dela vêm a tipografia gi
 | Lead / nav / contato | Inter | 18px | 400 | 1.4 | 0 | `text-lead` |
 | Corpo | Inter | 14px | 400 | 1.4 | +0.01em | `text-body` |
 | Números, anos, contador | JetBrains Mono | 18px | 400 | 26px | +0.01em | `font-mono text-label` |
+| H1 de página interna | Plus Jakarta Sans | 120px (`clamp(56px,8.4vw,120px)`) | 600 | 0.9 | -0.04em | `font-display text-display` |
+| Numeral vazado (serviços, Facts) | **Archivo Narrow** | 252px (`clamp(120px,17.5vw,252px)`) | 400 | 0.85 | -0.02em | `font-numeral text-numeral type-stroke-strong` |
+
+A Archivo Narrow (condensada) é usada **somente** em numerais mega. Nada de texto corrido nela.
 
 Regra: hierarquia por **tamanho e peso**, nunca por caixa-alta. Sem uppercase com tracking largo.
 
@@ -61,6 +66,7 @@ Regra: hierarquia por **tamanho e peso**, nunca por caixa-alta. Sem uppercase co
   - Ícone `ArrowUpRight` com `opacity 0→1` e `translate(-4px,4px)→(0,0)`.
   - Duração de 300ms com `ease-out-expo`.
   - Não muda o `background-color`.
+  - **Variante "inundar" (tabela full-width de /projetos):** uma camada absoluta `accent` sobe com `scaleY 0→1` (origem embaixo), e uma segunda camada de texto em `bg` entra por `opacity`. O `background-color` continua sem ser animado.
 
 ### Número vazado (serviços)
 - Número mono gigante (`text-mega`) com `.text-outline`, ou seja, contorno de 1px e preenchimento transparente, na cor `fg-subtle`.
@@ -89,6 +95,22 @@ Regra: hierarquia por **tamanho e peso**, nunca por caixa-alta. Sem uppercase co
 - Contato em linhas `Label: valor` (18px, label em 600): e-mail, WhatsApp e disponibilidade.
 - Redes com ícone Lucide + texto. Botão circular de voltar ao topo, com 44px.
 
+### Retrato
+- Avatar ilustrado inline (`Portrait` + `AvatarArt`), sem caixa: traço em `--portrait-ink` e preenchimento em `--portrait-paper`. Escuro: `fg` sobre `bg`. Claro (footer): `footer-fg` sobre `footer`.
+- O preenchimento tem a cor do fundo, então recorta o marquee que passa atrás. Um segundo marquee só em contorno (`type-stroke-var` + `--stroke-color`) cruza a silhueta por cima.
+- Foto real (`/nathan-portrait.png`), quando existir, tem prioridade e recebe tratamento P&B estático (Dither Image da Cult UI é o único tratamento permitido).
+
+### Mockups de projeto
+- Molduras adaptadas da Cult UI (`vendor/cult-ui`): iPhone 17 Pro Max (9:16) e Pro Display XDR (16:9), em grafite chapado com hairline de 1px, **sem** gradiente, sombra, glow, dock ou ícones de marca.
+- A tela é sempre um screenshot real de `public/projects/`. Sem arquivo, entra um fallback tipográfico; nunca um retângulo vazio.
+
+### Transição entre páginas
+- Cortina full-screen `accent`: cobre com `scaleY 0→1` (origem embaixo, 600ms), troca a rota e revela com `scaleY 1→0` (origem em cima, 700ms), `ease-out-expo`.
+- Back/forward do navegador não usa cortina. Reduced motion navega direto.
+
+### Cursor "Ver/View"
+- Círculo `accent` de 88px seguindo o mouse (mola em `transform`) sobre `[data-cursor="view"]`. Só com `pointer: fine`, `aria-hidden` e sem capturar eventos.
+
 ## 4. Regras anti-AI slop (obrigatórias)
 **Proibido:**
 - Gradientes (roxo, neon, mesh) e qualquer texto com gradiente.
@@ -102,6 +124,7 @@ Regra: hierarquia por **tamanho e peso**, nunca por caixa-alta. Sem uppercase co
 
 **Obrigatório:**
 - Um único acento (`accent`), aplicado com parcimônia.
+  - **Exceção transitória:** o `accent` pode cobrir área grande só durante movimento, ou seja, na cortina de rota e no preenchimento da linha de tabela no hover (camada com `scaleX`/`scaleY`, nunca `background-color` animado). Em repouso, a regra volta a valer.
 - Bordas de 1px `line` como principal recurso de estrutura.
 - Ícones só do Lucide, stroke 1.5, tamanho 16 a 20px.
 - Alinhamento rígido ao gutter e a um grid de 12 colunas.
@@ -113,3 +136,4 @@ Regra: hierarquia por **tamanho e peso**, nunca por caixa-alta. Sem uppercase co
 - Reveal ao scroll: `opacity 0→1` e `translateY(24px→0)`, uma vez (`once: true`).
 - `useReducedMotion()` desliga deslocamentos (mantém só fade). O CSS global já zera animações em `prefers-reduced-motion`.
 - Marquee: `translate3d` em loop linear, pausado fora da viewport quando possível.
+- Componentes de terceiros (`src/components/vendor/`) seguem as mesmas regras: blur/`filter` animado foi removido do CountUp (roll), do SplitText (efeito `blur` excluído) e do DirectionAwareTabs; o `LogoLoop` deve ser usado com `muted={0}` (o modo muted anima `filter`); o `CountUp` em `roll` deve manter o mesmo número de dígitos entre `from` e `to` (a entrada de coluna nova anima `width`).

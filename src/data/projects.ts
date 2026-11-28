@@ -24,6 +24,14 @@ export const projects = [
     },
     context: { pt: "via Capgemini", en: "via Capgemini" },
     url: null,
+    media: {
+      device: "iphone",
+      src: "/projects/case-banking.webp",
+      alt: {
+        pt: "Tela ilustrativa de app bancário com saldo, cartão e atividades recentes",
+        en: "Illustrative banking app screen with balance, card and recent activity",
+      },
+    },
   },
   {
     id: "app-beneficios",
@@ -44,6 +52,14 @@ export const projects = [
     },
     context: { pt: "via act digital", en: "via act digital" },
     url: null,
+    media: {
+      device: "iphone",
+      src: "/projects/case-benefits.webp",
+      alt: {
+        pt: "Tela ilustrativa de app de benefícios com saldos de refeição, alimentação, mobilidade e bem-estar",
+        en: "Illustrative benefits app screen with meal, food, mobility and wellness balances",
+      },
+    },
   },
   {
     // TODO: definir slug, título e escopo definitivos do subdomínio.
@@ -53,11 +69,22 @@ export const projects = [
     year: null,
     title: { pt: "Lab", en: "Lab" },
     summary: {
-      pt: "Projeto próprio publicado em subdomínio. Em breve.",
-      en: "Personal project published on a subdomain. Coming soon.",
+      pt: "Sistema de agendamento e gestão para negócios de serviço: agenda semanal, cadastro de clientes, confirmação de horários e visão financeira em um só painel.",
+      en: "Scheduling and management system for service businesses: weekly calendar, client records, booking confirmations and a financial overview in a single dashboard.",
     },
-    tags: { pt: ["Em breve"], en: ["Coming soon"] },
+    tags: {
+      pt: ["Next.js", "SaaS", "Agendamento"],
+      en: ["Next.js", "SaaS", "Scheduling"],
+    },
     url: "https://lab.nathanpereiradev.com.br",
+    media: {
+      device: "display",
+      src: "/projects/subdomain-agenda.webp",
+      alt: {
+        pt: "Agenda semanal de atendimentos com detalhes do cliente e status do horário",
+        en: "Weekly appointment calendar with client details and booking status",
+      },
+    },
   },
   {
     // TODO: definir slug, título e escopo definitivos do subdomínio.
@@ -67,10 +94,21 @@ export const projects = [
     year: null,
     title: { pt: "Apps", en: "Apps" },
     summary: {
-      pt: "Projeto próprio publicado em subdomínio. Em breve.",
-      en: "Personal project published on a subdomain. Coming soon.",
+      pt: "Painel financeiro com automações de IA: categoriza transações, acompanha receita e fluxo de caixa e dispara fluxos a partir de eventos de pagamento.",
+      en: "Finance dashboard with AI automations: categorizes transactions, tracks revenue and cash flow, and triggers workflows from payment events.",
     },
-    tags: { pt: ["Em breve"], en: ["Coming soon"] },
+    tags: {
+      pt: ["Next.js", "IA", "Automações"],
+      en: ["Next.js", "AI", "Automations"],
+    },
     url: "https://apps.nathanpereiradev.com.br",
+    media: {
+      device: "display",
+      src: "/projects/subdomain-finance-ai.webp",
+      alt: {
+        pt: "Painel financeiro com receita, fluxo de caixa, gatilhos de automação com IA e logs em tempo real",
+        en: "Finance dashboard with revenue, cash flow, AI automation triggers and real-time logs",
+      },
+    },
   },
 ] as const satisfies readonly Project[];

@@ -1,6 +1,7 @@
 import type {
   Contact,
   Experience,
+  Fact,
   Locale,
   Profile,
   Recommendation,
@@ -22,11 +23,9 @@ export const contact = {
   },
 } as const satisfies Contact;
 
-/** Link do WhatsApp com a mensagem pré-preenchida no idioma informado. */
-export function whatsappHref(locale: Locale): string {
-  return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
-    contact.whatsappMessage[locale],
-  )}`;
+/** Link do WhatsApp com `text` pré-preenchido (padrão: mensagem do idioma informado). */
+export function whatsappHref(locale: Locale, text: string = contact.whatsappMessage[locale]): string {
+  return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
 export const socials = [
@@ -61,9 +60,7 @@ export const experiences = [
     id: "veica",
     company: "Veica Tecnologia",
     clients: [],
-    // TODO: confirmar título oficial do cargo.
     role: { pt: "Software Engineer", en: "Software Engineer" },
-    // TODO: confirmar mês de início (provisório: jan/2025).
     period: { start: "2025-01", end: null },
     stack: [],
   },
@@ -147,8 +144,14 @@ export const recommendations = [
     author: "Wlademyr Mendes",
     // TODO: adicionar cargo do autor (opcional).
     quote: {
-      pt: "Nathan é um desenvolvedor muito talentoso com excelentes habilidades técnicas e comportamentais. Tem domínio completo da sua stack e muito conhecimento dos fundamentos da engenharia de software. Sempre pude contar com ele para concluir entregas críticas e muito complexas. Foi um grande companheiro de equipe e sem dúvida um recurso valioso para qualquer projeto.",
-      en: "Nathan is a very talented developer with excellent technical and soft skills. He has complete command of his stack and deep knowledge of software engineering fundamentals. I could always count on him to complete critical and highly complex deliveries. He was a great teammate and, without a doubt, a valuable asset to any project.",
+      pt: {
+        lead: "Nathan é um desenvolvedor muito talentoso com excelentes habilidades técnicas e comportamentais. Tem domínio completo da sua stack e muito conhecimento dos fundamentos da engenharia de software.",
+        highlight: "Sempre pude contar com ele para concluir entregas críticas e muito complexas. Foi um grande companheiro de equipe e sem dúvida um recurso valioso para qualquer projeto.",
+      },
+      en: {
+        lead: "Nathan is a very talented developer with excellent technical and soft skills. He has complete command of his stack and deep knowledge of software engineering fundamentals.",
+        highlight: "I could always count on him to complete critical and highly complex deliveries. He was a great teammate and, without a doubt, a valuable asset to any project.",
+      },
     },
     source: "linkedin",
   },
@@ -157,8 +160,14 @@ export const recommendations = [
     author: "Guilherme Leite",
     // TODO: adicionar cargo do autor (opcional).
     quote: {
-      pt: "Nathan é uma pessoa extremamente dedicada e empenhado, adora resolver desafios. Além do mais possui uma grande proatividade em querer fazer.",
-      en: "Nathan is an extremely dedicated and committed person who loves solving challenges. On top of that, he shows great proactivity and eagerness to get things done.",
+      pt: {
+        lead: "Nathan é uma pessoa extremamente dedicada e empenhado, adora resolver desafios.",
+        highlight: "Além do mais possui uma grande proatividade em querer fazer.",
+      },
+      en: {
+        lead: "Nathan is an extremely dedicated and committed person who loves solving challenges.",
+        highlight: "On top of that, he shows great proactivity and eagerness to get things done.",
+      },
     },
     source: "linkedin",
   },
@@ -203,13 +212,50 @@ export const techStack = [
   },
 ] as const satisfies readonly TechStackGroup[];
 
+const YEARS_OF_EXPERIENCE = 5;
+
+/** Clientes corporativos atendidos via consultoria, sem repetição. */
+const corporateClients = [...new Set(experiences.flatMap((experience) => experience.clients))];
+
+/** Fatos de `/sobre`: todos derivados dos dados acima, nada inventado. */
+export const facts = [
+  {
+    id: "years",
+    value: YEARS_OF_EXPERIENCE,
+    suffix: "+",
+    title: { pt: "Anos de experiência", en: "Years of experience" },
+    description: {
+      pt: "Desde 2021 entregando software em produção, do primeiro estágio a times de consultoria em bancos.",
+      en: "Shipping production software since 2021, from early roles to consulting teams inside banks.",
+    },
+  },
+  {
+    id: "companies",
+    value: experiences.length,
+    title: { pt: "Empresas", en: "Companies" },
+    description: {
+      pt: "Consultorias e empresas de tecnologia, em times nacionais e internacionais.",
+      en: "Consultancies and tech companies, in national and international teams.",
+    },
+  },
+  {
+    id: "clients",
+    value: corporateClients.length,
+    title: { pt: "Clientes corporativos", en: "Corporate clients" },
+    description: {
+      pt: "Projetos para instituições financeiras e multinacionais de grande porte.",
+      en: "Projects for major financial institutions and multinational companies.",
+    },
+  },
+] as const satisfies readonly Fact[];
+
 export const profile = {
   name: "Nathan Pereira",
   title: {
     pt: "Mobile & FullStack Developer",
     en: "Mobile & FullStack Developer",
   },
-  yearsOfExperience: 5,
+  yearsOfExperience: YEARS_OF_EXPERIENCE,
   location: { city: "Fortaleza", state: "CE", country: "Brasil" },
   bio: {
     pt: "Desenvolvedor Mobile & FullStack há mais de 5 anos, com passagem por projetos do Banco do Brasil, Bradesco e Sodexo. Construo sites, sistemas web e aplicativos Android e iOS com o mesmo rigor de engenharia exigido no setor bancário.",
@@ -221,4 +267,12 @@ export const profile = {
   experiences,
   recommendations,
   techStack,
+  trustedBy: [
+    "Banco do Brasil",
+    "Bradesco",
+    "Sodexo",
+    "Capgemini",
+    "act digital",
+    "Veica Tecnologia",
+  ],
 } as const satisfies Profile;

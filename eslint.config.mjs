@@ -10,7 +10,8 @@ const eslintConfig = defineConfig([
       "@typescript-eslint/no-explicit-any": "error",
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  // `.claude/` e `.agents/` guardam tooling de agentes/skills (scripts minificados), não código do site.
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/**", ".agents/**"]),
 ]);
 
 export default eslintConfig;
